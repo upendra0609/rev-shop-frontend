@@ -1,0 +1,96 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">🛍️ Customer Login</h2>
+
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                formControlName="email"
+                placeholder="Enter your email"
+                [class.is-invalid]="
+                  loginForm.get('email')?.invalid &&
+                  loginForm.get('email')?.touched
+                "
+              />
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  loginForm.get('email')?.invalid &&
+                  loginForm.get('email')?.touched
+                "
+              >
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                formControlName="password"
+                placeholder="Enter your password"
+                [class.is-invalid]="
+                  loginForm.get('password')?.invalid &&
+                  loginForm.get('password')?.touched
+                "
+              />
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  loginForm.get('password')?.invalid &&
+                  loginForm.get('password')?.touched
+                "
+              >
+                Password must be at least 6 characters.
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-success w-100 mb-3"
+              [disabled]="isLoading || loginForm.invalid"
+            >
+              <span *ngIf="!isLoading">Login as Customer</span>
+              <span *ngIf="isLoading">
+                <span
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+                Logging in...
+              </span>
+            </button>
+          </form>
+
+          <hr />
+
+          <div class="text-center">
+            <p class="mb-2">Don't have an account?</p>
+            <button class="btn btn-link" (click)="navigateToRegister()">
+              Register as Customer
+            </button>
+          </div>
+
+          <div class="text-center mt-2">
+            <button class="btn btn-link btn-sm" (click)="navigateBack()">
+              ← Back to Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

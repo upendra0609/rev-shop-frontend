@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <h1>Seller Dashboard</h1>
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">My Products</h5>
+          <p class="card-text">Manage your products</p>
+          <a [routerLink]="['/seller', 'my-products']" class="btn btn-primary">View Products</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Add Product</h5>
+          <p class="card-text">Create a new product</p>
+          <a [routerLink]="['/seller', 'add-product']" class="btn btn-primary">Add Product</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Orders</h5>
+          <p class="card-text">Check customer orders</p>
+          <a [routerLink]="['/seller', 'orders']" class="btn btn-primary">View Orders</a>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Browse Products</h5>
+          <p class="card-text">Explore all products</p>
+          <a [routerLink]="['/products']" class="btn btn-primary">Browse</a>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</div>

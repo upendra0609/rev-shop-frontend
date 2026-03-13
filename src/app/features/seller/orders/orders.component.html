@@ -1,0 +1,114 @@
+<div class="container mt-5">
+  <h1>Product Sales Summary</h1>
+
+  <div *ngIf="loading$ | async" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+    Loading sales data...
+  </div>
+
+  <!-- Product Sales Summary Table -->
+  <div *ngIf="!(loading$ | async) && !showDetails">
+    <div *ngIf="orders$ | async as orders">
+      <div *ngIf="orders.length === 0" class="alert alert-info">
+        <p>No orders have been placed for your products yet.</p>
+      </div>
+
+      <div *ngIf="orders.length > 0" class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>Price</th>
+              <th>Current Stock</th>
+              <th>Total Orders</th>
+              <th>Total Qty Ordered</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of orders">
+              <td>{{ product.productId }}</td>
+              <td>{{ product.productName }}</td>
+              <td>₹{{ product.price | number: "1.2-2" }}</td>
+              <td>
+                <span class="badge" [ngClass]="product.currentStock > 0 ? 'bg-success' : 'bg-danger'">
+                  {{ product.currentStock }}
+                </span>
+              </td>
+              <td>
+                <span class="badge bg-info">{{ product.totalOrders }}</span>
+              </td>
+              <td>{{ product.totalQuantityOrdered }}</td>
+              <td>
+                <button class="btn btn-sm btn-primary" (click)="viewDetails(product)"
+                  [disabled]="product.totalOrders === 0">
+                  {{ product.totalOrders > 0 ? 'View Orders' : 'No Orders' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Order Details View -->
+  <div *ngIf="!(loading$ | async) && showDetails && selectedProduct">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h4 class="mb-0">Orders for {{ selectedProduct.productName }}</h4>
+      </div>
+      <div class="card-body">
+        <div class="row mb-4">
+          <div class="col-md-3">
+            <p><strong>Product ID:</strong></p>
+            <p>{{ selectedProduct.productId }}</p>
+          </div>
+          <div class="col-md-3">
+            <p><strong>Price:</strong></p>
+            <p>₹{{ selectedProduct.price | number: "1.2-2" }}</p>
+          </div>
+          <div class="col-md-3">
+            <p><strong>Current Stock:</strong></p>
+            <p>{{ selectedProduct.currentStock }}</p>
+          </div>
+          <div class="col-md-3">
+            <p><strong>Total Orders:</strong></p>
+            <p>{{ selectedProduct.totalOrders }}</p>
+          </div>
+        </div>
+
+        <h5>Customer Orders</h5>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Customer Email</th>
+                <th>Quantity Ordered</th>
+                <th>Order Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let order of selectedProduct.orders">
+                <td>{{ order.orderId }}</td>
+                <td>{{ order.customerName }}</td>
+                <td>{{ order.customerEmail }}</td>
+                <td>{{ order.qtyOrdered }}</td>
+                <td>{{ order.orderDate | date: "medium" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4">
+          <button class="btn btn-secondary" (click)="closeDetails()">
+            ← Back to Products
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

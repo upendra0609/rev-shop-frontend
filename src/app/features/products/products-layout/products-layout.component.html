@@ -1,0 +1,12 @@
+<div class="container mt-5">
+  <h1>Browse All Products</h1>
+  <div class="alert alert-info mt-3">
+    <p>Product catalog will be displayed below</p>
+  </div>
+  <router-outlet></router-outlet>
+  <div class="mt-4">
+    <button class="btn btn-secondary" [routerLink]="['/customer', 'dashboard']">
+      Back to Dashboard
+    </button>
+  </div>
+</div>

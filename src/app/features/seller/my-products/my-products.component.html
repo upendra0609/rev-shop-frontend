@@ -1,0 +1,53 @@
+<div class="container mt-5">
+  <h1>My Products</h1>
+  <a [routerLink]="['/seller', 'add-product']" class="btn btn-success mb-3">Add New Product</a>
+
+  <div *ngIf="loading$ | async" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+    Loading products...
+  </div>
+
+  <div *ngIf="!(loading$ | async)">
+    <div *ngIf="products$ | async as products">
+      <div *ngIf="products.length === 0" class="alert alert-info">
+        <p>
+          You haven't added any products yet.
+          <a [routerLink]="['/seller', 'add-product']" class="alert-link">Add your first product</a>
+        </p>
+      </div>
+
+      <div *ngIf="products.length > 0" class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Product Name</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of products">
+              <td>
+                <strong>{{ product.name }}</strong>
+              </td>
+              <td>{{ product.description }}</td>
+              <td>₹{{ product.price | number: "1.2-2" }}</td>
+              <td>
+                <span class="badge" [ngClass]="product.stock > 0 ? 'bg-success' : 'bg-danger'">
+                  {{ product.stock }} in stock
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-primary" (click)="editProduct(product.productId)">
+                  Edit
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

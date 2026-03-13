@@ -1,0 +1,134 @@
+<div class="container mt-5">
+  <h1>Order History</h1>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading$ | async" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+    Loading orders...
+  </div>
+
+  <!-- Order List View -->
+  <div *ngIf="!showDetails && !(loading$ | async)">
+    <div *ngIf="orders$ | async as orders">
+      <div *ngIf="orders.length === 0" class="alert alert-info">
+        <p>
+          You haven't placed any orders yet.
+          <a href="/customer/products" class="alert-link">Start shopping</a>
+        </p>
+      </div>
+
+      <div *ngIf="orders.length > 0" class="row">
+        <div *ngFor="let order of orders" class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-header">
+              <strong>Order #{{ order.orderId }}</strong>
+              <span class="badge" [ngClass]="'bg-' + getStatusBadge(order.status)" style="float: right">
+                {{ order.status }}
+              </span>
+            </div>
+            <div class="card-body">
+              <p>
+                <strong>Total Amount:</strong> ₹{{
+                getTotalCost(order) | number: "1.2-2"
+                }}
+              </p>
+              <p>
+                <strong>Order Date:</strong>
+                {{ order.createdAt | date: "medium" }}
+              </p>
+              <p *ngIf="order.items && order.items.length > 0">
+                <strong>Items:</strong> {{ order.items.length }}
+              </p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-primary" (click)="viewDetails(order.orderId)">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Detail View -->
+  <div *ngIf="showDetails && selectedOrder">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h4 class="mb-0">Order Details #{{ selectedOrder.orderId }}</h4>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p><strong>Status:</strong></p>
+            <p>
+              <span class="badge" [ngClass]="'bg-' + getStatusBadge(selectedOrder.status)">
+                {{ selectedOrder.status }}
+              </span>
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Order Date:</strong></p>
+            <p>{{ selectedOrder.createdAt | date: "medium" }}</p>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p><strong>Customer Name:</strong></p>
+            <p>{{ selectedOrder.userName || 'N/A' }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Payment Method:</strong></p>
+            <p>{{ selectedOrder.paymentMethod || 'N/A' }}</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <p><strong>Delivery Address:</strong></p>
+            <p>{{ selectedOrder.address || 'N/A' }}</p>
+          </div>
+        </div>
+
+        <h5>Order Items</h5>
+        <table class="table table-sm table-hover" *ngIf="selectedOrder.items && selectedOrder.items.length > 0">
+          <thead class="table-light">
+            <tr>
+              <th>Product Name</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of selectedOrder.items">
+              <td>{{ getProductName(item) }}</td>
+              <td>{{ getItemQuantity(item) }}</td>
+              <td>₹{{ getProductPrice(item) | number: "1.2-2" }}</td>
+              <td>₹{{ getItemTotal(item) | number: "1.2-2" }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="row mt-4">
+          <div class="col-md-8"></div>
+          <div class="col-md-4">
+            <h5>
+              Total Amount: <strong>₹{{ getTotalCost(selectedOrder) | number: "1.2-2" }}</strong>
+            </h5>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <button class="btn btn-secondary" (click)="closeDetails()">
+        ← Back to Orders
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="container-fluid">
+  <div class="row">
+    <nav class="col-md-3 bg-light p-3 min-vh-100">
+      <h5 class="mb-4">Customer Menu</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a
+            [routerLink]="['/customer', 'dashboard']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a
+            [routerLink]="['/customer', 'products']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            Browse Products
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a
+            [routerLink]="['/customer', 'cart']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            Shopping Cart
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a
+            [routerLink]="['/customer', 'orders']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            My Orders
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a
+            [routerLink]="['/customer', 'profile']"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            Profile
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="col-md-9 p-4">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

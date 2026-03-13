@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <h1>Customer Dashboard</h1>
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Browse Products</h5>
+          <p class="card-text">Explore all available products</p>
+          <a [routerLink]="['/customer', 'products']" class="btn btn-success">Shop Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">My Cart</h5>
+          <p class="card-text">View and manage your cart items</p>
+          <a [routerLink]="['/customer', 'cart']" class="btn btn-success">View Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Orders</h5>
+          <p class="card-text">Check your order history</p>
+          <a [routerLink]="['/customer', 'orders']" class="btn btn-success">View Orders</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Profile</h5>
+          <p class="card-text">Manage your profile settings</p>
+          <a [routerLink]="['/customer', 'profile']" class="btn btn-success">Edit Profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

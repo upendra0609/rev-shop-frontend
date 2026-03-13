@@ -1,0 +1,45 @@
+.card {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+.card-body {
+  padding: 3rem 2rem;
+}
+
+.card-title {
+  color: #333;
+  font-weight: 600;
+  font-size: 2rem;
+}
+
+.btn-primary,
+.btn-success {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-link {
+  color: #007bff;
+  text-decoration: none;
+  padding: 0;
+  margin-left: 5px;
+}
+
+.btn-link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.lead {
+  font-weight: 500;
+  color: #333;
+}

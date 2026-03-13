@@ -1,0 +1,56 @@
+<div class="container mt-5">
+  <h1>Browse Products</h1>
+  <p class="lead">Discover our wide range of products</p>
+
+  <div *ngIf="loading$ | async" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+    Loading products...
+  </div>
+
+  <div *ngIf="!(loading$ | async) && (products$ | async) as products">
+    <div *ngIf="products.length === 0" class="alert alert-warning">
+      No products available at the moment.
+    </div>
+
+    <div *ngIf="products.length > 0" class="row">
+      <div *ngFor="let product of products" class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text">{{ product.description }}</p>
+            <p class="text-muted">Stock: {{ product.stock }}</p>
+            <h6 class="text-success mb-3">
+              ₹{{ product.price | number: "1.2-2" }}
+            </h6>
+
+            <div class="input-group input-group-sm mb-3">
+              <button class="btn btn-outline-secondary" type="button" (click)="
+                  setQuantity(
+                    resolveId(product),
+                    getQuantity(resolveId(product)) - 1
+                  )
+                " [disabled]="
+                  getQuantity(resolveId(product)) <= 1 || product.stock <= 0
+                ">
+                -
+              </button>
+              <input type="text" class="form-control text-center" [value]="getQuantity(resolveId(product))" disabled />
+              <button class="btn btn-outline-secondary" type="button" (click)="
+                  setQuantity(
+                    resolveId(product),
+                    getQuantity(resolveId(product)) + 1
+                  )
+                " [disabled]="getQuantity(resolveId(product)) >= product.stock">
+                +
+              </button>
+            </div>
+
+            <button class="btn btn-success w-100" (click)="addToCart(product)" [disabled]="product.stock <= 0">
+              {{ product.stock > 0 ? "Add to Cart" : "Out of Stock" }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
